@@ -22,12 +22,13 @@ const listingRouter = require("./routes/listing.js")
 const reviewsRouter = require("./routes/revirew.js");
 const userRouter = require("./routes/user.js");
 // const user = require("./models/user.js");
+const MONGO_URL = 'mongodb://127.0.0.1:27017/wanderLust22'
 const dbUrl = process.env.ATLASTDB_URL
 
 main().then(()=>{console.log("connect to data base");}).catch(err => console.log(err));
 
 async function main() {
-  await mongoose.connect(dbUrl);
+  await mongoose.connect(MONGO_URL);
 }
 
 app.set("view engine", "ejs");
@@ -38,7 +39,7 @@ app.engine('ejs', ejsMate);
 app.use(express.static(path.join(__dirname, "public")))
 
 const store = MongoStore.create({
-    mongoUrl: dbUrl,
+    mongoUrl: MONGO_URL,
     crypto: {
         secret: process.env.SECRET,
     },
